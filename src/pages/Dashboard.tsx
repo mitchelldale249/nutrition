@@ -78,7 +78,7 @@ export function Dashboard() {
           <p className="muted small footnote">
             Hover or tab to a row to see which meals it comes from. Ticks mark the target; a dashed tick is the higher
             “aim for” level and a red tick the upper limit. * means some foods have no AFCD value for that nutrient, so
-            the true amount may be higher. Supplements are not counted.
+            the true amount may be higher. † means some values are UK CoFID estimates where the AFCD has none. Supplements are not counted.
           </p>
         </>
       )}

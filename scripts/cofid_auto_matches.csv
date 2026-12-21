@@ -1,0 +1,228 @@
+afcd_id,afcd_name,cofid_code,cofid_name,score
+F002970,"Cloves, dried, ground",13-816,"Cloves, dried",0.62
+F006281,"Oregano, dried",13-878,"Oregano, dried, ground",0.66
+F006618,"Pepper, black, ground",13-880,"Pepper, black",0.65
+F007715,"Rosemary, dried",13-882,"Rosemary, dried",1.0
+F007726,"Sage, dried",13-854,"Sage, dried, ground",0.65
+F009160,"Thyme, dried, ground",13-883,"Thyme, dried, ground",1.0
+F009571,"Wine, red",17-752,"Wine, red",0.99
+F009574,"Wine, red, merlot",17-752,"Wine, red",0.56
+F009577,"Wine, red, shiraz",17-752,"Wine, red",0.56
+F009578,"Wine, red, sparkling",17-757,"Wine, white, sparkling",0.61
+F009584,"Wine, white, semillon",17-756,"Wine, white, medium",0.4
+F009582,"Wine, white, chardonnay",17-756,"Wine, white, medium",0.4
+F009586,"Wine, white, riesling",17-756,"Wine, white, medium",0.41
+F009581,"Wine, white",17-756,"Wine, white, medium",0.61
+F009590,"Wine, white, sparkling",17-757,"Wine, white, sparkling",0.99
+F004102,"Fruit drink, cranberry",17-744,Cranberry fruit juice drink,0.78
+F001164,"Biscuit, sweet, Anzac style, commercial",11-797,"Biscuits, semi-sweet",0.38
+F001195,"Biscuit, sweet, ginger flavoured, commercial",11-798,"Biscuits, ginger nuts",0.41
+F001215,"Biscuit, sweet, plain",11-1032,"Biscuits, plain, homemade",0.63
+F001244,"Biscuit, sweet, shortbread style, commercial",11-796,"Biscuits, short, sweet",0.38
+F001251,"Biscuit, sweet, wheatmeal",11-797,"Biscuits, semi-sweet",0.41
+F001170,"Biscuit, sweet, chocolate chip or coated",11-806,"Biscuits, short or sweet, half coated in chocolate",0.52
+F009834,"Biscuit, sweet, cream filled, commercial",11-804,"Biscuits, jam filled",0.37
+F001233,"Biscuit, sweet, sandwich, cream & jam filling",11-813,"Biscuits, sandwich, cream",0.47
+F001647,"Bread, Naan, commercial",11-910,"Bread, naan, peshwari naan, takeaway and retail",0.48
+F001541,"Bread, from white flour, toasted",11-1001,"Bread, white, toasted",0.56
+F001529,"Bread, from white flour, Italian-style, commercial, toasted",11-1001,"Bread, white, toasted",0.43
+F001672,"Bread, from white flour, Turkish, toasted",11-1001,"Bread, white, toasted",0.43
+F003313,"Crumpet, from white flour, toasted",11-989,"Crumpets, toasted",0.47
+F005896,"Muffin, English style, from white flour",11-541,"Muffins, English style, white",0.6
+F005898,"Muffin, English style, from white flour, toasted",11-542,"Muffins, English style, white, toasted",0.66
+F005897,"Muffin, English style, from white flour, added dried fruit, toasted",11-542,"Muffins, English style, white, toasted",0.46
+F001871,"Breakfast cereal, whole wheat, puffed, no added sugar or salt, unfortified",11-756,"Breakfast cereal, puffed wheat, unfortified",0.8
+F001849,"Breakfast cereal, whole wheat, biscuit, no added sugar, unfortified",11-774,"Breakfast cereal, wheat biscuits, Weetabix type, unfortified",0.78
+F001374,"Bread, banana, commercial",11-1029,"Banana bread, homemade",0.98
+F001376,"Bread, banana, homemade",11-1029,"Banana bread, homemade",0.98
+F002100,"Cake, carrot, commercial, iced",11-836,"Cake, carrot, iced, retail",0.97
+F002102,"Cake, carrot, homemade, uniced",11-836,"Cake, carrot, iced, retail",0.38
+F002101,"Cake, carrot, homemade, iced",11-836,"Cake, carrot, iced, retail",0.96
+F002112,"Cake, chocolate, homemade, uniced",11-1046,"Cake, chocolate, not filled, homemade",0.36
+F002150,"Cake, fruit, homemade, uniced",11-829,"Cake, fruit, retail",0.5
+F002177,"Cake, sponge, plain, commercial, uniced, filled with jam & cream",11-831,"Cake, sponge, with jam and butter cream, retail",0.44
+F005882,"Muffin, cake-style, chocolate chip, commercial",11-1094,"Muffins, American style, chocolate chip, homemade",0.57
+F003575,"Doughnut, jam filled, sugar coated",11-849,"Doughnuts, with jam",0.43
+F008174,"Scone, plain, homemade",11-827,"Scones, plain, retail",0.96
+F000378,"Barley, pearl, boiled, no added fat or salt",11-003,"Barley, pearl, boiled",0.71
+F007598,"Quinoa, uncooked",14-843,"Quinoa, raw",0.45
+F009535,"Wheat bran, unprocessed, uncooked",11-906,"Bran, wheat",0.44
+F007684,"Rice, wild, uncooked",11-872,"Rice, wild, raw",0.53
+F007683,"Rice, wild, boiled, no added salt",11-873,"Rice, wild, boiled in unsalted water",0.64
+F004007,"Flour, wheat, white, plain",11-886,"Flour, wheat, white, plain, soft",0.77
+F004009,"Flour, wheat, white, self-raising",11-888,"Flour, wheat, white, self raising",0.99
+F006725,"Pizza, cheese & tomato, commercial",11-936,"Pizza, cheese and tomato, retail",0.94
+F006762,"Pizza, ham & pineapple, takeaway style",11-1013,"Pizza, ham and pineapple, retail",0.78
+F006800,"Pizza, supreme, takeaway style",11-1014,"Pizza, vegetarian, retail and takeaway",0.37
+F005146,"Lasagne, beef, homemade",19-481,"Lasagne, homemade",0.61
+F006497,"Pastry, filo, commercial, raw",11-855,"Pastry, filo, retail, uncooked",0.55
+F007987,"Sauce, barbecue, commercial",17-705,Barbecue sauce,0.98
+F008090,"Sauce, white, savoury, homemade",17-779,"White sauce, savoury, made with whole milk, homemade",0.59
+F006577,"Peanut butter, smooth & crunchy, added sugar & salt",14-892,"Peanut butter, smooth",0.42
+F006579,"Peanut butter, smooth & crunchy, no added sugar or salt",14-892,"Peanut butter, smooth",0.56
+F002405,"Cheese, blue vein",12-367,"Cheese, Stilton, blue",0.38
+F002407,"Cheese, brie",12-491,"Cheese, Brie, rind only",0.59
+F002408,"Cheese, camembert",12-345,"Cheese, Camembert",0.91
+F002414,"Cheese, cheddar, natural, regular fat",12-548,"Cheese, Cheddar type, '30% less fat'",0.34
+F002413,"Cheese, cheddar, natural, reduced fat (~25%)",12-548,"Cheese, Cheddar type, '30% less fat'",0.38
+F002448,"Cheese, edam",12-355,"Cheese, Edam",0.98
+F002452,"Cheese, fetta (feta)",12-525,"Cheese, Feta",0.57
+F002463,"Cheese, goat, soft",12-357,"Cheese, goats milk, full fat, soft, white rind",0.36
+F002466,"Cheese, haloumi (halloumi)",12-496,"Cheese, Halloumi",0.52
+F002472,"Cheese, mozzarella",12-360,"Cheese, Mozzarella, fresh",0.95
+F002479,"Cheese, parmesan, fresh, regular fat",12-526,"Cheese, Parmesan, fresh",0.76
+F005647,"Milk, human/breast, mature, fluid",12-536,"Milk, human, mature",0.55
+F009810,"Yoghurt, flavoured, low fat (~2%)",12-380,"Yogurt, low fat, fruit",0.57
+F009752,"Yoghurt, vanilla flavoured, low fat (<0.5%)",12-380,"Yogurt, low fat, fruit",0.4
+F004205,"Ghee, clarified butter",17-640,"Ghee, butter",0.56
+F006163,"Oil, coconut",17-031,"Oil, coconut",1.0
+F006166,"Oil, cottonseed",17-034,"Oil, cottonseed",0.99
+F006167,"Oil, grapeseed",17-036,"Oil, grapeseed",1.0
+F006181,"Oil, palm",17-039,"Oil, palm",1.0
+F006187,"Oil, sesame",17-043,"Oil, sesame",1.0
+F006191,"Oil, vegetable",17-686,"Oil, vegetable, average",1.0
+F003721,"Egg, chicken, whole, hard-boiled",12-940,"Eggs, chicken, whole, boiled",0.6
+F003737,"Egg, chicken, yolk, raw",12-939,"Eggs, chicken, yolk, raw",0.98
+F003736,"Egg, chicken, yolk, hard-boiled",12-942,"Eggs, chicken, yolk, boiled",0.73
+F003706,"Egg, chicken, white (albumen), raw",12-938,"Eggs, chicken, white, raw",0.63
+F003705,"Egg, chicken, white (albumen), hard-boiled",12-941,"Eggs, chicken, white, boiled",0.5
+F003249,"Cranberry, raw",14-073,Cranberries,0.73
+F003496,"Date, dried",14-394,"Dates, dried, flesh and skin",0.74
+F003818,"Feijoa, raw",14-090,"Feijoa, flesh only",0.73
+F003834,"Fig, fresh, unpeeled, raw",14-091,"Figs, whole green fruit, raw",0.49
+F003832,"Fig, dried",14-092,"Figs, whole fruit, dried",0.69
+F004286,"Guava, Hawaiian, raw",14-118,"Guava, flesh only, raw",0.54
+F004594,"Jackfruit, peeled, raw",13-259,"Jackfruit, raw",0.97
+F005244,"Loquat, peeled, raw",14-140,"Loquats, flesh only, raw",0.97
+F006593,"Pear, canned in pear juice",14-197,"Pears, canned in juice, whole contents",0.72
+F006594,"Pear, canned in pear juice, drained",14-197,"Pears, canned in juice, whole contents",0.71
+F006595,"Pear, canned in pear juice, juice only",14-197,"Pears, canned in juice, whole contents",0.72
+F006707,"Pineapple, canned in pineapple juice",14-211,"Pineapple, canned in juice, whole contents",0.7
+F006708,"Pineapple, canned in juice, drained",14-211,"Pineapple, canned in juice, whole contents",0.71
+F006710,"Pineapple, canned in pineapple juice, juice only",14-211,"Pineapple, canned in juice, whole contents",0.72
+F006711,"Pineapple, canned in syrup",14-212,"Pineapple, canned in syrup, whole contents",0.71
+F006712,"Pineapple, canned in syrup, drained",14-212,"Pineapple, canned in syrup, whole contents",0.73
+F006713,"Pineapple, canned in syrup, syrup only",14-212,"Pineapple, canned in syrup, whole contents",0.72
+F006842,"Pomegranate, peeled, raw",14-226,"Pomegranate, flesh and pips",0.43
+F007591,"Quince, peeled, raw",14-241,"Quinces, flesh only",0.73
+F007628,"Rhubarb, stalk, raw",14-252,"Rhubarb, stems only, raw",0.36
+F007630,"Rhubarb, stewed, sugar sweetened, no added fat",14-253,"Rhubarb, stems only, stewed with sugar",0.51
+F009080,"Tamarillo, peeled, raw",14-264,"Tamarillos, flesh and seeds",0.48
+F004141,"Fruit salad, canned in fruit juice",14-336,"Fruit cocktail, canned in juice, whole contents",0.41
+F004142,"Fruit salad, canned in fruit juice, drained",14-336,"Fruit cocktail, canned in juice, whole contents",0.4
+F004143,"Fruit salad, canned in fruit juice, juice only",14-336,"Fruit cocktail, canned in juice, whole contents",0.42
+F005712,Mixed dried fruit,14-087,Dried mixed fruit,1.0
+F000416,"Bean, broad, dried",13-067,"Beans, broad, dried, raw",0.84
+F000419,"Bean, broad, fresh, raw",13-064,"Beans, broad, whole, raw",0.98
+F000418,"Bean, broad, fresh, boiled, drained",13-648,"Beans, broad, whole, boiled in unsalted water",0.64
+F000446,"Bean, mung, whole, dried, uncooked",13-096,"Beans, mung, whole, dried, raw",0.6
+F000452,"Bean, red kidney, fresh, boiled, drained",13-659,"Beans, red kidney, dried, boiled in unsalted water",0.55
+F005177,"Lentil, dried, boiled, drained",13-661,"Lentils, green and brown, whole, dried, boiled in unsalted water",0.4
+F006541,"Pea, green, whole, dried",13-130,"Peas, dried, raw",0.52
+F006545,"Pea, yellow, whole, dried",13-130,"Peas, dried, raw",0.47
+F000561,"Beef, diced, lean, raw",18-084,"Beef, topside, raw, lean",0.38
+F000678,"Beef, mince, regular fat, raw",18-017,"Beef, fillet steak, raw, lean and fat",0.41
+F000655,"Beef, mince, higher fat, raw",18-469,"Beef, mince, raw",0.35
+F000739,"Beef, rump steak, lean, raw",18-043,"Beef, rump steak, raw, lean",0.97
+F000738,"Beef, rump steak, lean, grilled, no added fat",18-474,"Beef, rump steak, grilled, lean only",0.98
+F000765,"Beef, rump steak, untrimmed, raw",18-043,"Beef, rump steak, raw, lean",0.52
+F000764,"Beef, rump steak, untrimmed, grilled, no added fat",18-020,"Beef, fillet steak, grilled, lean",0.34
+F000825,"Beef, sirloin steak, untrimmed, raw",18-064,"Beef, sirloin steak, raw, lean",0.55
+F000824,"Beef, sirloin steak, untrimmed, grilled, no added fat",18-069,"Beef, sirloin steak, grilled rare, lean and fat",0.41
+F000836,"Beef, steak, boneless, fillet or tenderloin, lean, raw",18-016,"Beef, fillet steak, raw, lean",0.42
+F000835,"Beef, steak, boneless, fillet or tenderloin, lean, grilled, no added fat",18-474,"Beef, rump steak, grilled, lean only",0.35
+F000847,"Beef, steak, boneless, scotch fillet, lean, raw",18-076,"Beef, stewing steak, raw, lean",0.38
+F000846,"Beef, steak, boneless, scotch fillet, lean, grilled, no added fat",18-474,"Beef, rump steak, grilled, lean only",0.36
+F000886,"Beef, steak, with bone, T-bone, lean, grilled, no added fat",18-474,"Beef, rump steak, grilled, lean only",0.42
+F000793,"Beef, silverside roast, lean, roasted, no added fat",18-056,"Beef, silverside, pot-roasted, lean",0.56
+F000961,"Beef, topside roast, lean, raw",18-084,"Beef, topside, raw, lean",0.71
+F004911,"Lamb, chop, with bone, chump, untrimmed, raw",18-115,"Lamb, chump chops, raw, lean and fat",0.45
+F005044,"Lamb, loin chop, untrimmed, raw",18-476,"Lamb, loin chops, raw, lean and fat",0.47
+F005043,"Lamb, loin chop, untrimmed, grilled, no added fat",18-477,"Lamb, loin chops, grilled, lean and fat",0.49
+F005018,"Lamb, leg roast, untrimmed, roasted, no added fat",18-479,"Lamb, leg, whole, roasted, lean only",0.35
+F002568,"Chicken, barbecued, with skin",19-541,"Chicken wings, marinated, meat and skin, barbecued",0.27
+F002593,"Chicken, breast, lean flesh, grilled, no added fat",18-324,"Chicken, breast, grilled with skin, meat only",0.52
+F002708,"Chicken, liver, fried, added butter",18-412,"Liver, chicken, fried in corn oil",0.35
+F000228,"Bacon, middle rasher, untrimmed, raw",19-649,"Bacon rashers, middle, raw",0.62
+F004299,"Ham, leg, lean",19-496,Ham,0.39
+F008112,"Sausage, beef, raw",19-656,"Sausages, beef, raw",0.94
+F008106,"Sausage, beef, fried, no added fat",19-653,"Sausages, beef, fried in vegetable oil",0.58
+F008107,"Sausage, beef, grilled, no added fat",19-489,"Sausages, beef, grilled",0.93
+F008143,"Sausage, pork, fried, no added fat",19-512,"Sausages, pork, chilled, fried in vegetable oil",0.41
+F007814,"Salami, danish",19-517,Salami,0.48
+F007815,"Salami, hungarian",19-517,Salami,0.44
+F007816,"Salami, mettwurst",19-517,Salami,0.45
+F007817,"Salami, milano",19-517,Salami,0.44
+F007819,"Salami, pepperoni",19-517,Salami,0.42
+F006092,"Nut, cashew, roasted, unsalted",14-812,"Cashew nuts, kernel only, roasted and salted",0.59
+F006090,"Nut, cashew, roasted, salted",14-812,"Cashew nuts, kernel only, roasted and salted",0.97
+F008211,"Seed, poppy",13-849,Poppy seeds,0.96
+F007828,"Salmon, Atlantic, fillet, steamed, no added fat",16-358,"Salmon, farmed, flesh only, steamed",0.38
+F009271,"Trout, rainbow, aquacultured, raw",16-395,"Trout, rainbow, flesh only, raw",0.53
+F009270,"Trout, rainbow, aquacultured, baked, no added fat",16-396,"Trout, rainbow, flesh only, baked",0.55
+F009303,"Tuna, yellowfin, fillet, raw",16-399,"Tuna, flesh only, raw",0.41
+F009302,"Tuna, yellowfin, fillet, baked, no added fat",16-400,"Tuna, flesh only, baked",0.44
+F003896,"Fish finger, crumbed, purchased frozen, grilled, no added fat",16-371,"Fish fingers, pollock, grilled",0.39
+F006150,"Octopus, raw",16-259,"Octopus, raw",0.86
+F006285,"Oyster, aquacultured, raw",16-260,"Oysters, raw",0.41
+F007454,"Prawn, Western king, wild, flesh, raw",16-387,"Prawns, king, raw",0.47
+F007433,"Prawn, flesh, raw (green)",16-387,"Prawns, king, raw",0.37
+F007432,"Prawn, flesh, cooked from raw, no added fat",16-388,"Prawns, king, grilled from raw",0.45
+F008828,"Squid or calamari, raw",16-263,"Squid, raw",0.51
+F000074,"Anchovy, canned in oil, drained",16-448,"Anchovies, canned in oil, drained",0.97
+F003009,"Cod, smoked, raw",16-491,"Cod, flesh only, salted and smoked, raw",0.62
+F003003,"Cod or hake, smoked, steamed",16-467,"Cod, flesh only, steamed",0.38
+F007853,"Salmon, pink, canned in brine, drained",16-420,"Salmon, pink, canned in brine, drained",0.92
+F007860,"Salmon, red, canned in brine, drained",16-418,"Salmon, red, canned in brine, drained",0.92
+F007864,"Salmon, smoked, sliced",16-412,"Salmon, smoked (cold-smoked)",0.41
+F009293,"Tuna, flavoured, canned in oil",16-417,"Tuna, canned in sunflower oil, drained",0.48
+F002939,"Chocolate, milk, with nuts",17-648,"Chocolate, milk",0.58
+F004607,"Jam, stone fruit",17-688,"Jam, stone fruit",0.99
+F005421,"Marmalade, orange",17-078,Marmalade,0.56
+F008969,"Sugar, brown",17-060,"Sugar, brown",1.0
+F008980,"Sugar, white, icing",17-062,"Sugar, icing",0.72
+F008981,"Sugar, white, icing mixture",17-062,"Sugar, icing",0.46
+F009049,"Syrup, golden",17-065,"Syrup, golden",0.99
+F007716,"Rosemary, fresh, raw",13-892,"Rosemary, fresh",0.69
+F010439,"Sage, fresh, raw",13-853,"Sage, fresh",0.69
+F000144,"Artichoke, globe, raw",13-153,"Artichoke, globe, raw",1.0
+F000145,"Artichoke, jerusalem, peeled, boiled, drained",13-156,"Artichoke, Jerusalem, boiled in unsalted water, flesh only",0.69
+F000434,"Bean, green, frozen, boiled, drained",13-515,"Beans, green, boiled in unsalted water",0.49
+F001900,"Broccoli, fresh, boiled, drained",13-503,"Broccoli, green, boiled in unsalted water",0.41
+F001996,"Cabbage, Chinese, raw",13-187,"Cabbage, Chinese, raw",0.96
+F001990,"Cabbage, Chinese flowering, raw",13-187,"Cabbage, Chinese, raw",0.62
+F002006,"Cabbage, red, raw",13-582,"Cabbage, average, raw",0.61
+F002003,"Cabbage, red, boiled, drained",13-581,"Cabbage, average, boiled in unsalted water",0.39
+F002010,"Cabbage, savoy, raw",13-582,"Cabbage, average, raw",0.46
+F002266,"Carrot, baby, peeled, fresh, raw",13-496,"Carrots, old, raw",0.38
+F002286,"Cassava, peeled, fresh, raw",13-208,"Cassava, raw",0.99
+F002285,"Cassava, peeled, fresh, boiled, drained",13-210,"Cassava, boiled in unsalted water",0.55
+F002288,"Cassava, white flesh, peeled, fresh, raw",13-208,"Cassava, raw",0.68
+F002287,"Cassava, white flesh, peeled, fresh, boiled, drained",13-210,"Cassava, boiled in unsalted water",0.44
+F002290,"Cassava, yellow flesh, peeled, fresh, raw",13-208,"Cassava, raw",0.57
+F002289,"Cassava, yellow flesh, peeled, fresh, boiled, drained",13-210,"Cassava, boiled in unsalted water",0.4
+F002384,"Celeriac, peeled, raw",13-219,"Celeriac, raw",0.98
+F002383,"Celeriac, peeled, boiled, drained",13-585,"Celeriac, boiled in unsalted water",0.55
+F003784,"Endive, fresh, raw",13-240,"Endive, raw",0.99
+F003820,"Fennel, fresh, raw",13-241,"Fennel, Florence, raw",0.55
+F003819,"Fennel, fresh, boiled, drained",13-542,"Fennel, Florence, boiled in unsalted water",0.39
+F004213,"Ginger, peeled, fresh, raw",13-890,"Ginger, fresh",0.7
+F005192,"Lettuce, iceberg, raw",13-520,"Lettuce, average, raw",0.51
+F005193,"Lettuce, mignonette, raw",13-520,"Lettuce, average, raw",0.5
+F006194,"Okra, boiled, drained",13-652,"Okra, boiled in unsalted water",0.52
+F007308,"Potato, new, peeled, raw",13-618,"Potatoes, new and salad, flesh only, raw",0.68
+F007305,"Potato, new, peeled, baked, no added fat",13-620,"Potatoes, old, baked, flesh only",0.41
+F007306,"Potato, new, peeled, boiled, drained",13-495,"Potatoes, new and salad, boiled in unsalted water, flesh and skin",0.43
+F007314,"Potato, pale skin, peeled, baked, no added fat",13-491,"Potatoes, old, baked, flesh and skin",0.47
+F007364,"Potato, red skin, peeled, baked, no added fat",13-491,"Potatoes, old, baked, flesh and skin",0.52
+F007535,"Pumpkin, butternut, peeled, fresh, raw",13-326,"Pumpkin, flesh only, raw",0.56
+F007534,"Pumpkin, butternut, peeled, fresh, boiled, drained",13-549,"Pumpkin, flesh only, boiled in unsalted water",0.38
+F007608,"Radish, white skinned, peeled, raw",13-331,"Radish, white/mooli, raw",0.45
+F007712,"Rocket, fresh, raw",13-522,"Rocket, raw",0.93
+F008763,"Spinach, water, fresh, raw",13-521,"Spinach, baby, raw",0.4
+F009021,"Swede, peeled, fresh, raw",13-359,"Swede, flesh only, raw",0.97
+F009094,"Taro, peeled, fresh, raw",13-376,"Taro, raw",0.99
+F009093,"Taro, peeled, fresh, boiled, drained",13-378,"Taro, boiled in unsalted water",0.55
+F009193,"Tomato, common, raw",13-517,"Tomatoes, standard, raw",0.52
+F009221,"Tomato, whole, canned in tomato juice, drained",13-530,"Tomatoes, canned, whole contents",0.43
+F009532,"Watercress, raw",13-669,"Watercress, raw",0.96

@@ -6,22 +6,25 @@ export interface Totals {
   values: Record<NutrientKey, number>;
   /** Food names with no AFCD value for that nutrient, so the total is a lower bound. */
   missing: Partial<Record<NutrientKey, string[]>>;
+  /** Food names whose value is a UK CoFID estimate because the AFCD has none. */
+  estimated: Partial<Record<NutrientKey, string[]>>;
   grams: number;
 }
 
 export function emptyTotals(): Totals {
   const values = {} as Record<NutrientKey, number>;
   NUTRIENT_KEYS.forEach((k) => (values[k] = 0));
-  return { values, missing: {}, grams: 0 };
+  return { values, missing: {}, estimated: {}, grams: 0 };
 }
 
 export function addInto(target: Totals, src: Totals, factor = 1): Totals {
   NUTRIENT_KEYS.forEach((k) => {
     target.values[k] += src.values[k] * factor;
-    const m = src.missing[k];
-    if (m?.length && factor > 0) {
-      const set = new Set([...(target.missing[k] ?? []), ...m]);
-      target.missing[k] = [...set];
+    if (factor > 0) {
+      for (const list of ['missing', 'estimated'] as const) {
+        const m = src[list][k];
+        if (m?.length) target[list][k] = [...new Set([...(target[list][k] ?? []), ...m])];
+      }
     }
   });
   target.grams += src.grams * factor;
@@ -42,6 +45,7 @@ export function recipeTotals(meal: Meal): Totals {
         (t.missing[k] ??= []).push(food.name);
       } else {
         t.values[k] += v * f;
+        if (food.est[k]) (t.estimated[k] ??= []).push(food.name);
       }
     });
   }

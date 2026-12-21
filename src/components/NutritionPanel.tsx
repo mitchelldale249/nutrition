@@ -32,20 +32,21 @@ function segmentsFor(key: NutrientKey, totals: Totals, contributions: Contributi
   return contributions.map((c) => ({ key: c.mealId, label: c.name, color: c.color, value: c.totals.values[key] * scale }));
 }
 
-function Breakdown({ nutrient, contributions, unit, decimals, scale = 1, missing }: {
+function Breakdown({ nutrient, contributions, unit, decimals, scale = 1, missing, estimated }: {
   nutrient: NutrientKey;
   contributions?: Contribution[];
   unit: string;
   decimals: number;
   scale?: number;
   missing?: string[];
+  estimated?: string[];
 }) {
   const rows = (contributions ?? [])
     .map((c) => ({ ...c, v: c.totals.values[nutrient] * scale }))
     .filter((c) => c.v > 0)
     .sort((a, b) => b.v - a.v);
   const sum = rows.reduce((a, r) => a + r.v, 0);
-  if (!rows.length && !missing?.length) return null;
+  if (!rows.length && !missing?.length && !estimated?.length) return null;
   return (
     <div className="tip" role="tooltip">
       {rows.map((r) => (
@@ -59,6 +60,11 @@ function Breakdown({ nutrient, contributions, unit, decimals, scale = 1, missing
       {!!missing?.length && (
         <p className="tip-missing">
           No AFCD value for: {missing.join('; ')}. The total may be higher.
+        </p>
+      )}
+      {!!estimated?.length && (
+        <p className="tip-missing">
+          UK CoFID estimate used for: {estimated.join('; ')} (no AFCD value).
         </p>
       )}
     </div>
@@ -207,6 +213,7 @@ function NutrientRow({ k, totals, goals, contributions, day }: {
   if (k === 'fibre') goal = undefined; // covered by the fibre tile's per-1,000-kcal goal
   const value = totals.values[k];
   const missing = totals.missing[k];
+  const estimated = totals.estimated[k];
   const status = day ? microStatus(value, goal) : 'none';
   const meta = STATUS_META[status];
   const pctOfTarget = goal ? (value / goal.target) * 100 : undefined;
@@ -239,6 +246,7 @@ function NutrientRow({ k, totals, goals, contributions, day }: {
         {missing?.length ? <span title="Some foods have no AFCD value for this nutrient">≥ </span> : null}
         {fmt(value, def.decimals)} {def.unit}
         {missing?.length ? <sup className="missing-mark" aria-label="incomplete data">*</sup> : null}
+        {estimated?.length ? <sup className="missing-mark" title="Includes UK CoFID estimates" aria-label="includes estimates">†</sup> : null}
       </span>
       <span role="cell" className="num">
         {goal
@@ -255,7 +263,7 @@ function NutrientRow({ k, totals, goals, contributions, day }: {
           )}
         </span>
       )}
-      <Breakdown nutrient={k} contributions={contributions} unit={def.unit} decimals={def.decimals} missing={missing} />
+      <Breakdown nutrient={k} contributions={contributions} unit={def.unit} decimals={def.decimals} missing={missing} estimated={estimated} />
     </div>
   );
 }

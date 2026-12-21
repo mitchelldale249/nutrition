@@ -19,6 +19,16 @@ describe('calc', () => {
     expect(t.missing.pantothenic).toEqual(oats.n.pantothenic == null ? [oats.name] : undefined);
   });
 
+  it('fills AFCD gaps from CoFID and marks them as estimates', () => {
+    expect(oats.n.copper).toBeCloseTo(0.37);
+    expect(oats.est.copper).toBe('Porridge oats, unfortified');
+    expect(oats.est.protein).toBeUndefined();
+    const t = mealTotals(meal, 1);
+    expect(t.values.copper).toBeCloseTo(0.37);
+    expect(t.estimated.copper).toEqual([oats.name]);
+    expect(t.missing.copper).toBeUndefined();
+  });
+
   it('averages the week across all seven days', () => {
     const plan: Plan = Array.from({ length: 7 }, () => []);
     plan[0] = [{ id: 'p', mealId: 'm', servings: 1 }];
