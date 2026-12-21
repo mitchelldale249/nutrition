@@ -1,0 +1,145 @@
+import { useRef, useState } from 'react';
+import type { NutrientKey } from '../lib/afcd';
+import { DEFAULT_GOALS, type Goals, type MicroGoal } from '../lib/goals';
+import { DEF_BY_KEY, NUTRIENT_DEFS, type Group } from '../lib/nutrients';
+
+const ORDER: Group[] = ['vitamins', 'minerals', 'fats', 'carbs', 'other'];
+const GOAL_ROWS = [...NUTRIENT_DEFS].filter((n) => n.key !== 'fibre').sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group));
+import { replaceState, resetState, setState, useAppState } from '../lib/store';
+
+function Num({ value, onChange, label, step = 'any' }: { value: number | undefined; onChange: (v: number | undefined) => void; label: string; step?: string }) {
+  return (
+    <input
+      type="number"
+      min={0}
+      step={step}
+      value={value ?? ''}
+      aria-label={label}
+      onChange={(e) => onChange(e.target.value === '' ? undefined : Math.max(0, Number(e.target.value)))}
+    />
+  );
+}
+
+export function Settings() {
+  const state = useAppState();
+  const { goals } = state;
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [msg, setMsg] = useState('');
+  const [confirmReset, setConfirmReset] = useState(false);
+
+  const setGoals = (update: (g: Goals) => Goals) => setState((s) => ({ ...s, goals: update(s.goals) }));
+  const setMicro = (k: NutrientKey, patch: Partial<MicroGoal> | null) =>
+    setGoals((g) => {
+      const micros = { ...g.micros };
+      if (patch === null) delete micros[k];
+      else micros[k] = { kind: 'min', target: 0, ...micros[k], ...patch };
+      return { ...g, micros };
+    });
+
+  const exportData = () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `nutrition-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  return (
+    <div className="page">
+      <header className="page-head">
+        <div>
+          <h1>Goals & data</h1>
+          <p className="muted">Micronutrient defaults are the Australian/NZ Nutrient Reference Values for men aged 31–50.</p>
+        </div>
+      </header>
+
+      <section className="card">
+        <h2>Daily macro goals</h2>
+        <div className="form-grid">
+          <label>Energy (kcal)<Num label="Energy" value={goals.energyKcal} onChange={(v) => setGoals((g) => ({ ...g, energyKcal: v ?? 0 }))} /></label>
+          <label>Protein (g)<Num label="Protein" value={goals.proteinG} onChange={(v) => setGoals((g) => ({ ...g, proteinG: v ?? 0 }))} /></label>
+          <label>Fat, min (% of energy)<Num label="Fat minimum" value={goals.fatPctMin} onChange={(v) => setGoals((g) => ({ ...g, fatPctMin: v ?? 0 }))} /></label>
+          <label>Fat, max (% of energy)<Num label="Fat maximum" value={goals.fatPctMax} onChange={(v) => setGoals((g) => ({ ...g, fatPctMax: v ?? 0 }))} /></label>
+          <label>Fibre (g per 1,000 kcal, at least)<Num label="Fibre" value={goals.fibrePer1000Kcal} onChange={(v) => setGoals((g) => ({ ...g, fibrePer1000Kcal: v ?? 0 }))} /></label>
+        </div>
+      </section>
+
+      <section className="card">
+        <h2>Micronutrient targets</h2>
+        <div className="goal-table" role="table">
+          <div className="goal-row goal-head" role="row">
+            <span>Nutrient</span><span>Type</span><span>Target</span><span>Aim for</span><span>Upper limit</span><span />
+          </div>
+          {GOAL_ROWS.map((n) => {
+            const g = goals.micros[n.key];
+            return (
+              <div key={n.key} className="goal-row" role="row">
+                <span>{n.label} <span className="muted small">({n.unit})</span></span>
+                {g ? (
+                  <>
+                    <select value={g.kind} aria-label={`${n.label} type`} onChange={(e) => setMicro(n.key, { kind: e.target.value as 'min' | 'max' })}>
+                      <option value="min">At least</option>
+                      <option value="max">At most</option>
+                    </select>
+                    <Num label={`${n.label} target`} value={g.target} onChange={(v) => setMicro(n.key, { target: v ?? 0 })} />
+                    <Num label={`${n.label} aim for`} value={g.stretch} onChange={(v) => setMicro(n.key, { stretch: v })} />
+                    <Num label={`${n.label} upper limit`} value={g.ul} onChange={(v) => setMicro(n.key, { ul: v })} />
+                    <button className="btn-ghost small" onClick={() => setMicro(n.key, null)}>No target</button>
+                  </>
+                ) : (
+                  <>
+                    <span className="muted small" style={{ gridColumn: 'span 4' }}>No target</span>
+                    <button className="btn-ghost small" onClick={() => setMicro(n.key, DEFAULT_GOALS.micros[n.key] ?? { kind: 'min', target: 0 })}>
+                      Add target
+                    </button>
+                  </>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <button className="btn-ghost" onClick={() => setGoals(() => structuredClone(DEFAULT_GOALS))}>Reset goals to defaults</button>
+      </section>
+
+      <section className="card">
+        <h2>Your data</h2>
+        <p className="muted small">
+          Meals, the plan and goals are saved in this browser. Export a backup to move them to another device.
+        </p>
+        <div className="actions">
+          <button className="btn" onClick={exportData}>Export backup</button>
+          <button className="btn-ghost" onClick={() => fileRef.current?.click()}>Import backup…</button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json"
+            hidden
+            onChange={async (e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              try {
+                setMsg(replaceState(JSON.parse(await file.text())) ? 'Backup imported.' : 'That file is not a backup from this site.');
+              } catch {
+                setMsg('That file could not be read.');
+              }
+              e.target.value = '';
+            }}
+          />
+          {confirmReset ? (
+            <>
+              <button className="btn-danger" onClick={() => { resetState(); setConfirmReset(false); setMsg('Everything was reset to the starting meals and plan.'); }}>
+                Reset meals, plan and goals
+              </button>
+              <button className="btn-ghost" onClick={() => setConfirmReset(false)}>Cancel</button>
+            </>
+          ) : (
+            <button className="btn-ghost" onClick={() => setConfirmReset(true)}>Reset everything…</button>
+          )}
+        </div>
+        {msg && <p role="status">{msg}</p>}
+      </section>
+      <p className="muted small">{Object.keys(DEF_BY_KEY).length} nutrients tracked from the AFCD.</p>
+    </div>
+  );
+}
