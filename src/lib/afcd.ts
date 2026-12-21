@@ -1,5 +1,6 @@
 import raw from '../data/afcd.json';
 import cofidRaw from '../data/cofid.json';
+import { BASIS_LABEL, inferMissing, type Inferred } from './infer';
 import type { CustomFood } from './types';
 
 export type NutrientKey =
@@ -67,15 +68,34 @@ let custom: Food[] = [];
 let customById = new Map<string, Food>();
 let lastList: readonly CustomFood[] | null = null;
 
-export function customToFood(c: CustomFood): Food {
+/** The label's values, with the long-chain omega-3 total derived from EPA/DPA/DHA when absent. */
+function labelValues(c: CustomFood): Record<NutrientKey, number | null> {
   const n = {} as Record<NutrientKey, number | null>;
   data.nutrients.forEach((k) => (n[k] = c.n[k] ?? null));
-  // Labels list EPA/DHA separately at most; derive the long-chain total when it's absent.
   if (n.lcOmega3 == null && (n.epa != null || n.dpa != null || n.dha != null)) {
     n.lcOmega3 = (n.epa ?? 0) + (n.dpa ?? 0) + (n.dha ?? 0);
   }
+  return n;
+}
+
+/** What a custom food's generic equivalent would fill in, before it's saved. */
+export function inferForCustom(c: CustomFood): Partial<Record<NutrientKey, Inferred>> {
+  const generic = c.generic ? byId.get(c.generic) : undefined;
+  return generic ? inferMissing(labelValues(c), generic.n, data.nutrients) : {};
+}
+
+export function customToFood(c: CustomFood): Food {
+  const n = labelValues(c);
+  const est: Partial<Record<NutrientKey, string>> = {};
+  const generic = c.generic ? byId.get(c.generic) : undefined;
+  if (generic) {
+    for (const [k, inf] of Object.entries(inferMissing(n, generic.n, data.nutrients)) as [NutrientKey, Inferred][]) {
+      n[k] = inf.value;
+      est[k] = `inferred from ${generic.name} (×${inf.ratio.toFixed(2)} ${BASIS_LABEL[inf.basis]})`;
+    }
+  }
   const from = c.source === 'off' ? 'Open Food Facts' : 'Nutrition label';
-  return { id: c.id, name: c.brand ? `${c.name} (${c.brand})` : c.name, brand: c.brand, derivation: from, source: c.source, n, est: {} };
+  return { id: c.id, name: c.brand ? `${c.name} (${c.brand})` : c.name, brand: c.brand, derivation: from, source: c.source, n, est };
 }
 
 export function registerCustomFoods(list: readonly CustomFood[]) {
@@ -104,8 +124,42 @@ function rank(list: Food[], words: string[]): Food[] {
 }
 
 /** Every word of the query must appear in the food name (any order). Your own foods come first. */
-export function searchFoods(query: string, limit = 40): Food[] {
+export function searchFoods(query: string, limit = 40, { afcdOnly = false } = {}): Food[] {
   const words = query.toLowerCase().split(/[\s,]+/).filter(Boolean);
   if (!words.length) return [];
-  return [...rank(custom, words), ...rank(FOODS, words)].slice(0, limit);
+  return [...(afcdOnly ? [] : rank(custom, words)), ...rank(FOODS, words)].slice(0, limit);
+}
+
+const STOP = new Set(['and', 'with', 'the', 'for', 'from', 'free', 'style', 'natural', 'original', 'classic', 'light', 'lite', 'australian', 'pack']);
+
+const stem = (w: string) => w.replace(/ies$/, 'y').replace(/(?<!s)s$/, '');
+const tokens = (text: string) => text.toLowerCase().split(/[^a-z]+/).filter(Boolean).map(stem);
+const tokenCache = new Map<string, Set<string>>();
+
+/** How different two foods' make-up is: protein/fat/carb shares of solids, plus overall concentration. */
+function macroDistance(a: Partial<Record<NutrientKey, number | null>>, b: Partial<Record<NutrientKey, number | null>>): number {
+  const sa = (a.protein ?? 0) + (a.fat ?? 0) + (a.carbs ?? 0);
+  const sb = (b.protein ?? 0) + (b.fat ?? 0) + (b.carbs ?? 0);
+  if (sa <= 0 || sb <= 0) return 10;
+  const share = (['protein', 'fat', 'carbs'] as const).reduce((d, k) => d + Math.abs((a[k] ?? 0) / sa - (b[k] ?? 0) / sb), 0);
+  return share + Math.abs(Math.log(sa / sb));
+}
+
+/**
+ * AFCD foods that share words with a product's name, closest make-up first: starting points for
+ * its generic equivalent. Pass the label's macros to rank by protein/fat/carb similarity.
+ */
+export function suggestGenerics(name: string, brand = '', macros: Partial<Record<NutrientKey, number>> = {}, limit = 4): Food[] {
+  const skip = new Set(tokens(brand));
+  const words = [...new Set(tokens(name))].filter((w) => w.length >= 3 && !STOP.has(w) && !skip.has(w));
+  if (!words.length) return [];
+  const hasMacros = macros.protein != null && macros.fat != null && macros.carbs != null;
+  const scored = FOODS.map((f) => {
+    let t = tokenCache.get(f.id);
+    if (!t) tokenCache.set(f.id, (t = new Set(tokens(f.name))));
+    const score = words.filter((w) => t.has(w)).length;
+    return { f, score, dist: hasMacros ? macroDistance(macros, f.n) : f.name.length / 100 };
+  }).filter((x) => x.score > 0);
+  scored.sort((a, b) => b.score - a.score || a.dist - b.dist);
+  return scored.slice(0, limit).map((x) => x.f);
 }

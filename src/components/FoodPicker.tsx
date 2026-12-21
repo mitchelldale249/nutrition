@@ -11,10 +11,12 @@ import { OffSearch } from './OffSearch';
  * Search box over your own foods and every AFCD food. From here you can also find a branded product
  * on Open Food Facts or enter a label, which saves it to My foods. Calls onPick with the chosen food.
  */
-export function FoodPicker({ onPick, onCancel, autoFocus = true, placeholder = 'Search your foods and the AFCD, e.g. "oats rolled"' }: {
+export function FoodPicker({ onPick, onCancel, autoFocus = true, afcdOnly = false, placeholder = 'Search your foods and the AFCD, e.g. "oats rolled"' }: {
   onPick: (food: Food) => void;
   onCancel?: () => void;
   autoFocus?: boolean;
+  /** Search only the AFCD, with no options to add a branded food (used to pick a generic equivalent). */
+  afcdOnly?: boolean;
   placeholder?: string;
 }) {
   const { customFoods } = useAppState();
@@ -23,7 +25,7 @@ export function FoodPicker({ onPick, onCancel, autoFocus = true, placeholder = '
   const [active, setActive] = useState(0);
   const ref = useRef<HTMLInputElement>(null);
   const listId = useId();
-  const results = searchFoods(q);
+  const results = searchFoods(q, 40, { afcdOnly });
 
   useEffect(() => {
     if (autoFocus) ref.current?.focus();
@@ -87,7 +89,7 @@ export function FoodPicker({ onPick, onCancel, autoFocus = true, placeholder = '
       {onCancel && <button type="button" className="btn-ghost" onClick={onCancel}>Cancel</button>}
       {q && (
         <ul className="picker-list" id={listId} role="listbox">
-          {results.length === 0 && <li className="muted picker-empty">Nothing in your foods or the AFCD matches “{q}”.</li>}
+          {results.length === 0 && <li className="muted picker-empty">Nothing in {afcdOnly ? 'the AFCD' : 'your foods or the AFCD'} matches “{q}”.</li>}
           {results.map((f, i) => (
             <li
               key={f.id}
@@ -103,7 +105,7 @@ export function FoodPicker({ onPick, onCancel, autoFocus = true, placeholder = '
               </span>
             </li>
           ))}
-          <li className="picker-more" role="presentation">
+          {!afcdOnly && <li className="picker-more" role="presentation">
             <button type="button" className="link-btn" onMouseDown={(e) => e.preventDefault()} onClick={() => setMode('off')}>
               Search Open Food Facts for “{q}”
             </button>
@@ -115,7 +117,7 @@ export function FoodPicker({ onPick, onCancel, autoFocus = true, placeholder = '
             >
               Enter a label
             </button>
-          </li>
+          </li>}
         </ul>
       )}
     </div>
