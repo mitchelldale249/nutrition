@@ -69,7 +69,7 @@ function Breakdown({ nutrient, contributions, unit, decimals, scale = 1, missing
       )}
       {!!estimated?.length && (
         <p className="tip-missing">
-          UK CoFID estimate used for: {estimated.join('; ')} (no AFCD value).
+          Estimated for: {estimated.join('; ')}. (UK CoFID where the AFCD has no value, or inferred from a generic food for branded products.)
         </p>
       )}
     </div>
@@ -253,7 +253,7 @@ function NutrientRow({ k, totals, goals, contributions, day }: {
         {missing?.length ? <span title="Some foods have no value for this nutrient">≥ </span> : null}
         {fmt(value, def.decimals)} {def.unit}
         {missing?.length ? <sup className="missing-mark" aria-label="incomplete data">*</sup> : null}
-        {estimated?.length ? <sup className="missing-mark" title="Includes UK CoFID estimates" aria-label="includes estimates">†</sup> : null}
+        {estimated?.length ? <sup className="missing-mark" title="Includes estimates: UK CoFID values or values inferred from a generic food" aria-label="includes estimates">†</sup> : null}
       </span>
       <span role="cell" className="num">
         {goal

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CustomFoodForm, blankFood } from '../components/CustomFoodForm';
 import { OffSearch } from '../components/OffSearch';
+import { getFood } from '../lib/afcd';
 import { fmt } from '../lib/nutrients';
 import { offToCustom } from '../lib/off';
 import { deleteCustomFood, mealsUsing, saveCustomFood, useAppState } from '../lib/store';
@@ -94,6 +95,9 @@ export function Foods() {
                     {f.n.energy != null ? `${fmt(f.n.energy / 4.184)} kcal` : '? kcal'} · P {fmt(f.n.protein ?? 0, 1)} · F {fmt(f.n.fat ?? 0, 1)} · C{' '}
                     {fmt(f.n.carbs ?? 0, 1)} · fibre {f.n.fibre != null ? fmt(f.n.fibre, 1) : '?'} /100 g
                     {f.servingG ? ` · serve ${fmt(f.servingG, f.servingG % 1 ? 1 : 0)} g` : ''}
+                  </div>
+                  <div className="muted small">
+                    {f.generic ? `Missing nutrients from: ${getFood(f.generic)?.name ?? f.generic}` : 'No generic equivalent, so unlisted nutrients count as unknown'}
                   </div>
                   {used.length > 0 && (
                     <div className="small">

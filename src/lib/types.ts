@@ -40,6 +40,8 @@ export interface CustomFood {
   barcode?: string;
   /** Grams in one serve, from the label. */
   servingG?: number;
+  /** AFCD food whose values fill in what the label doesn't list, scaled to this product's macros. */
+  generic?: string;
   n: Partial<Record<NutrientKey, number>>;
   notes?: string;
   addedAt: string;

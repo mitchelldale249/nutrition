@@ -1,8 +1,10 @@
 import { useRef, useState } from 'react';
-import type { NutrientKey } from '../lib/afcd';
+import { getFood, inferForCustom, suggestGenerics, type NutrientKey } from '../lib/afcd';
+import { BASIS_LABEL, looksLikePoorMatch } from '../lib/infer';
+import { FoodPicker } from './FoodPicker';
 import { EXTRA_FIELDS, LABEL_FIELDS, fromApp, toApp, type LabelField } from '../lib/label';
 import { getApiKey, readLabel } from '../lib/labelReader';
-import { fmt } from '../lib/nutrients';
+import { DEF_BY_KEY, fmt } from '../lib/nutrients';
 import { uid } from '../lib/store';
 import type { CustomFood } from '../lib/types';
 
@@ -89,15 +91,34 @@ export function CustomFoodForm({ initial, onSave, onCancel, saveLabel = 'Save fo
     }
   };
 
-  const save = () => {
-    if (!food.name.trim()) return setError('Give the food a name.');
+  const collect = () => {
     const n: Partial<Record<NutrientKey, number>> = {};
     for (const f of ALL_FIELDS) {
       const s = text[f.key];
       if (s != null && s !== '' && Number.isFinite(Number(s))) n[f.key] = toApp(f, Number(s));
     }
+    return n;
+  };
+  const current = { ...food, n: collect() };
+  const inferred = inferForCustom(current);
+  const generic = food.generic ? getFood(food.generic) : undefined;
+  const poorMatch = generic && current.n.protein != null && current.n.fat != null && current.n.carbs != null && looksLikePoorMatch(current.n, generic.n);
+  const suggestions = !food.generic && food.name.trim() ? suggestGenerics(food.name, food.brand, current.n) : [];
+  const [pickingGeneric, setPickingGeneric] = useState(false);
+
+  const save = () => {
+    if (!food.name.trim()) return setError('Give the food a name.');
+    const n = collect();
     if (n.energy == null) return setError('Energy is needed. It’s the first line of every nutrition panel.');
     onSave({ ...food, name: food.name.trim(), brand: food.brand?.trim() || undefined, n });
+  };
+
+  /** Show what the generic would fill in, in the field's own units and basis. */
+  const placeholderFor = (f: LabelField) => {
+    const inf = inferred[f.key];
+    if (!inf) return undefined;
+    const v = fromApp(f, inf.value) * (perServe ? serve! / 100 : 1);
+    return `≈ ${fmt(v, v < 1 ? 2 : v < 10 ? 1 : 0)}`;
   };
 
   const field = (f: LabelField) => (
@@ -110,6 +131,7 @@ export function CustomFoodForm({ initial, onSave, onCancel, saveLabel = 'Save fo
           min={0}
           step="any"
           value={shown(f.key)}
+          placeholder={placeholderFor(f)}
           onChange={(e) => setValue(f.key, e.target.value)}
           aria-label={`${f.label} ${perServe ? 'per serve' : 'per 100 g'} (${f.unit})`}
         />
@@ -200,6 +222,66 @@ export function CustomFoodForm({ initial, onSave, onCancel, saveLabel = 'Save fo
         {more ? 'Hide other nutrients' : 'More nutrients (vitamins, minerals, fatty acids)'}
       </button>
       {more && <div className="label-grid">{[...LABEL_FIELDS.filter((f) => !f.core), ...EXTRA_FIELDS].map(field)}</div>}
+
+      <section className="generic-box">
+        <h3>Generic equivalent</h3>
+        <p className="muted small">
+          Fills nutrients the label doesn’t list from a similar AFCD food. Fat-soluble vitamins and fatty acids are scaled by fat, sugars
+          and starch by carbohydrate, and minerals and other vitamins by protein + fat + carbs. Label values are never changed. Filled
+          values show greyed in the empty boxes above and are marked † on the dashboard.
+        </p>
+        {generic && !pickingGeneric && (
+          <>
+            <div className="actions">
+              <strong>{generic.name}</strong>
+              <button type="button" className="btn-ghost small" onClick={() => setPickingGeneric(true)}>Change</button>
+              <button type="button" className="btn-ghost small" onClick={() => setFood({ ...food, generic: undefined })}>Remove</button>
+            </div>
+            {poorMatch && (
+              <p className="small form-warning">
+                Its protein + fat + carbs differ from this product’s by more than double, so it may not be a close match.
+              </p>
+            )}
+            <details className="small">
+              <summary>{Object.keys(inferred).length} nutrients filled in</summary>
+              <table className="inferred-table">
+                <tbody>
+                  {(Object.entries(inferred) as [NutrientKey, NonNullable<(typeof inferred)[NutrientKey]>][]).map(([k, inf]) => {
+                    const d = DEF_BY_KEY[k];
+                    return (
+                      <tr key={k}>
+                        <td>{d?.label ?? k}</td>
+                        <td className="num">{fmt(inf.value, d?.decimals ?? 1)} {d?.unit}</td>
+                        <td className="muted">×{inf.ratio.toFixed(2)} {BASIS_LABEL[inf.basis]}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              <p className="muted">Per 100 g. Fortified products (cereals, plant milks, some protein powders) will have more of the added nutrients.</p>
+            </details>
+          </>
+        )}
+        {(!generic || pickingGeneric) && (
+          <>
+            {suggestions.length > 0 && !pickingGeneric && (
+              <div className="actions small">
+                <span className="muted">Suggestions:</span>
+                {suggestions.map((g) => (
+                  <button key={g.id} type="button" className="btn-ghost small" onClick={() => setFood({ ...food, generic: g.id })}>{g.name}</button>
+                ))}
+              </div>
+            )}
+            <FoodPicker
+              afcdOnly
+              autoFocus={pickingGeneric}
+              placeholder='Search the AFCD for a generic equivalent, e.g. "yoghurt greek"'
+              onPick={(g) => { setFood({ ...food, generic: g.id }); setPickingGeneric(false); }}
+              onCancel={pickingGeneric ? () => setPickingGeneric(false) : undefined}
+            />
+          </>
+        )}
+      </section>
 
       <label className="label-field wide">
         <span>Notes</span>
