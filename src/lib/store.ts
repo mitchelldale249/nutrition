@@ -21,14 +21,28 @@ function isState(x: unknown): x is AppState {
   return !!s && s.version === 1 && Array.isArray(s.meals) && Array.isArray(s.plan) && s.plan.length === 7 && !!s.goals;
 }
 
+/** Fill any goal added since the data was saved. */
+function fillGoals(saved: Partial<Goals>): Goals {
+  const d = structuredClone(DEFAULT_GOALS);
+  const days = <T,>(xs: T[] | undefined, fill: T[]) => fill.map((f, i) => xs?.[i] ?? f);
+  return {
+    ...d,
+    ...saved,
+    dayMacros: days(saved.dayMacros, d.dayMacros),
+    avgTargets: { ...d.avgTargets, ...saved.avgTargets },
+    locks: { default: saved.locks?.default ?? [], days: days(saved.locks?.days, d.locks.days) },
+    hiddenMicros: saved.hiddenMicros ?? [],
+    micros: { ...d.micros, ...saved.micros },
+  };
+}
+
 function load(): AppState {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (isState(parsed)) {
-        // Fill any goal added since the data was saved.
-        parsed.goals = { ...DEFAULT_GOALS, ...parsed.goals, micros: { ...DEFAULT_GOALS.micros, ...parsed.goals.micros } };
+        parsed.goals = fillGoals(parsed.goals);
         return parsed;
       }
     }
@@ -57,7 +71,7 @@ export function setState(update: (s: AppState) => AppState) {
 
 export function replaceState(next: unknown): boolean {
   if (!isState(next)) return false;
-  state = next;
+  state = { ...next, goals: fillGoals(next.goals) };
   emit();
   return true;
 }

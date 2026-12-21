@@ -6,6 +6,7 @@ import { getFood } from '../lib/afcd';
 import { macros, mealTotals, recipeTotals } from '../lib/calc';
 import { fmt } from '../lib/nutrients';
 import { setState, uid, updateMeal, useAppState } from '../lib/store';
+import { goalsForDay } from '../lib/macroGoals';
 import type { Ingredient, Meal } from '../lib/types';
 
 export function MealEditor() {
@@ -200,7 +201,7 @@ export function MealEditor() {
         <p className="muted small">
           Compared with your daily targets. Hover or tab to a row to see which ingredients it comes from.
         </p>
-        <NutritionPanel totals={totals} goals={goals} contributions={ingredientContribs} mode="portion" />
+        <NutritionPanel totals={totals} goals={goalsForDay(goals, -1)} contributions={ingredientContribs} mode="portion" />
       </section>
     </div>
   );

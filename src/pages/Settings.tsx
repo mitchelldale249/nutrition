@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import type { NutrientKey } from '../lib/afcd';
 import { DEFAULT_GOALS, type Goals, type MicroGoal } from '../lib/goals';
+import { MacroGoalsEditor } from '../components/MacroGoalsEditor';
 import { DEF_BY_KEY, NUTRIENT_DEFS, type Group } from '../lib/nutrients';
 
 const ORDER: Group[] = ['vitamins', 'minerals', 'fats', 'carbs', 'other'];
@@ -36,6 +37,10 @@ export function Settings() {
       return { ...g, micros };
     });
 
+  const toggleShown = (k: NutrientKey, shown: boolean) =>
+    setGoals((g) => ({ ...g, hiddenMicros: shown ? g.hiddenMicros.filter((x) => x !== k) : [...g.hiddenMicros, k] }));
+  const hidden = new Set(goals.hiddenMicros);
+
   const exportData = () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
@@ -55,26 +60,28 @@ export function Settings() {
       </header>
 
       <section className="card">
-        <h2>Daily macro goals</h2>
-        <div className="form-grid">
-          <label>Energy (kcal)<Num label="Energy" value={goals.energyKcal} onChange={(v) => setGoals((g) => ({ ...g, energyKcal: v ?? 0 }))} /></label>
-          <label>Protein (g)<Num label="Protein" value={goals.proteinG} onChange={(v) => setGoals((g) => ({ ...g, proteinG: v ?? 0 }))} /></label>
-          <label>Fat, min (% of energy)<Num label="Fat minimum" value={goals.fatPctMin} onChange={(v) => setGoals((g) => ({ ...g, fatPctMin: v ?? 0 }))} /></label>
-          <label>Fat, max (% of energy)<Num label="Fat maximum" value={goals.fatPctMax} onChange={(v) => setGoals((g) => ({ ...g, fatPctMax: v ?? 0 }))} /></label>
-          <label>Fibre (g per 1,000 kcal, at least)<Num label="Fibre" value={goals.fibrePer1000Kcal} onChange={(v) => setGoals((g) => ({ ...g, fibrePer1000Kcal: v ?? 0 }))} /></label>
-        </div>
+        <h2>Macro goals</h2>
+        <MacroGoalsEditor goals={goals} setGoals={setGoals} />
       </section>
 
       <section className="card">
         <h2>Micronutrient targets</h2>
+        <p className="muted small">Untick <strong>Show</strong> to hide a nutrient on the dashboard. It still counts here and in the meal editor.</p>
         <div className="goal-table" role="table">
           <div className="goal-row goal-head" role="row">
-            <span>Nutrient</span><span>Type</span><span>Target</span><span>Aim for</span><span>Upper limit</span><span />
+            <span>Show</span><span>Nutrient</span><span>Type</span><span>Target</span><span>Aim for</span><span>Upper limit</span><span />
           </div>
           {GOAL_ROWS.map((n) => {
             const g = goals.micros[n.key];
             return (
-              <div key={n.key} className="goal-row" role="row">
+              <div key={n.key} className={`goal-row${hidden.has(n.key) ? ' is-hidden' : ''}`} role="row">
+                <input
+                  type="checkbox"
+                  checked={!hidden.has(n.key)}
+                  aria-label={`Show ${n.label} on the dashboard`}
+                  title="Show on the dashboard"
+                  onChange={(e) => toggleShown(n.key, e.target.checked)}
+                />
                 <span>{n.label} <span className="muted small">({n.unit})</span></span>
                 {g ? (
                   <>
