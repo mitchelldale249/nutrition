@@ -31,7 +31,16 @@ export function App() {
             Australian Food Composition Database – Release 3
           </a>
           , Food Standards Australia New Zealand, licensed under{' '}
-          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Targets: NHMRC Nutrient
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Gaps in copper,
+          manganese, pantothenic acid and biotin filled from{' '}
+          <a href="https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid" target="_blank" rel="noreferrer">
+            McCance and Widdowson's CoFID 2021
+          </a>
+          , Public Health England, under the{' '}
+          <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noreferrer">
+            Open Government Licence v3.0
+          </a>
+          . Targets: NHMRC Nutrient
           Reference Values.
         </footer>
       </div>
