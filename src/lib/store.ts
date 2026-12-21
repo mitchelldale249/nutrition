@@ -1,19 +1,22 @@
 import { useSyncExternalStore } from 'react';
 import { DEFAULT_GOALS, type Goals } from './goals';
 import { SEED_MEALS, SEED_PLAN } from './seed';
-import type { Meal, Plan } from './types';
+import { registerCustomFoods } from './afcd';
+import type { CustomFood, Meal, Plan } from './types';
 
 export interface AppState {
   version: 1;
   meals: Meal[];
   plan: Plan;
   goals: Goals;
+  /** Branded and hand-entered foods. Added after version 1 shipped, so older saves lack it. */
+  customFoods: CustomFood[];
 }
 
 const KEY = 'nutrition-dashboard:v1';
 
 export function defaultState(): AppState {
-  return structuredClone({ version: 1, meals: SEED_MEALS, plan: SEED_PLAN, goals: DEFAULT_GOALS });
+  return structuredClone({ version: 1, meals: SEED_MEALS, plan: SEED_PLAN, goals: DEFAULT_GOALS, customFoods: [] });
 }
 
 function isState(x: unknown): x is AppState {
@@ -36,15 +39,18 @@ function fillGoals(saved: Partial<Goals>): Goals {
   };
 }
 
+function normalise(s: AppState): AppState {
+  const customFoods = Array.isArray(s.customFoods) ? s.customFoods : [];
+  registerCustomFoods(customFoods);
+  return { ...s, goals: fillGoals(s.goals), customFoods };
+}
+
 function load(): AppState {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (isState(parsed)) {
-        parsed.goals = fillGoals(parsed.goals);
-        return parsed;
-      }
+      if (isState(parsed)) return normalise(parsed);
     }
   } catch {
     /* fall through to defaults */
@@ -53,9 +59,11 @@ function load(): AppState {
 }
 
 let state: AppState = typeof localStorage === 'undefined' ? defaultState() : load();
+registerCustomFoods(state.customFoods);
 const listeners = new Set<() => void>();
 
 function emit() {
+  registerCustomFoods(state.customFoods);
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
   } catch {
@@ -71,7 +79,7 @@ export function setState(update: (s: AppState) => AppState) {
 
 export function replaceState(next: unknown): boolean {
   if (!isState(next)) return false;
-  state = { ...next, goals: fillGoals(next.goals) };
+  state = normalise(next);
   emit();
   return true;
 }
@@ -97,4 +105,23 @@ export function uid(prefix = 'id'): string {
 
 export function updateMeal(id: string, update: (m: Meal) => Meal) {
   setState((s) => ({ ...s, meals: s.meals.map((m) => (m.id === id ? update(m) : m)) }));
+}
+
+/** Add a food, or replace the one with the same id. */
+export function saveCustomFood(food: CustomFood) {
+  setState((s) => ({
+    ...s,
+    customFoods: s.customFoods.some((f) => f.id === food.id)
+      ? s.customFoods.map((f) => (f.id === food.id ? food : f))
+      : [...s.customFoods, food],
+  }));
+}
+
+export function deleteCustomFood(id: string) {
+  setState((s) => ({ ...s, customFoods: s.customFoods.filter((f) => f.id !== id) }));
+}
+
+/** Meals that use a food, so it isn't deleted out from under them. */
+export function mealsUsing(meals: Meal[], foodId: string): Meal[] {
+  return meals.filter((m) => m.ingredients.some((i) => i.foodId === foodId));
 }

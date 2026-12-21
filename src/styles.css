@@ -281,3 +281,35 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
   .tile-value .num { font-size: 1.6rem; }
   .tip { left: 0; right: 0; min-width: 0; }
 }
+
+/* Branded and custom foods */
+.badge { display: inline-block; margin-left: 0.4rem; padding: 0 0.4rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; line-height: 1.5; background: var(--surface-2); color: var(--text-secondary); border: 1px solid var(--border); vertical-align: 1px; }
+.picker-list li.picker-more { flex-direction: row; flex-wrap: wrap; gap: 1rem; cursor: default; border-top: 1px solid var(--border); margin-top: 0.25rem; padding-top: 0.5rem; }
+.picker-more .link-btn { color: var(--accent-ink); }
+.off-search { display: flex; flex-direction: column; gap: 0.6rem; }
+.off-results, .food-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.off-results li, .food-list li { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.55rem 0; border-bottom: 1px solid var(--border); }
+.off-results li:last-child, .food-list li:last-child { border-bottom: 0; }
+.off-results li.no-data { opacity: 0.7; }
+.off-results .num, .food-list .num { text-align: left; }
+.scanner { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+.scanner video { width: 100%; max-width: 420px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: #000; }
+.food-form { display: flex; flex-direction: column; gap: 0.75rem; }
+.food-form h3 { margin: 0; font-size: 1rem; }
+.food-form-head { display: grid; grid-template-columns: 2fr 1fr 8rem; gap: 0.75rem; }
+.label-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.4rem 1.25rem; }
+.label-field { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.9rem; }
+.label-grid .label-field { flex-direction: row; justify-content: space-between; align-items: center; }
+.label-field.wide { grid-column: 1 / -1; }
+.food-form-head .label-field.wide { grid-column: auto; }
+.label-input { display: inline-flex; align-items: center; gap: 0.3rem; }
+.label-input input { width: 6.5rem; text-align: right; }
+.label-field.unsure input { outline: 2px solid var(--warning, #d9a400); }
+.ocr-text { white-space: pre-wrap; max-height: 12rem; overflow: auto; background: var(--surface-2); padding: 0.5rem; border-radius: 6px; }
+.form-error { color: var(--critical-ink); }
+@media (max-width: 640px) {
+  .food-form-head { grid-template-columns: 1fr 1fr; }
+  .food-form-head .label-field.wide { grid-column: 1 / -1; }
+  .off-results li, .food-list li { flex-direction: column; align-items: flex-start; }
+}
+.label-input > .muted { width: 1.5rem; }

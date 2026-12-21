@@ -1,5 +1,6 @@
 import raw from '../data/afcd.json';
 import cofidRaw from '../data/cofid.json';
+import type { CustomFood } from './types';
 
 export type NutrientKey =
   | 'energy' | 'protein' | 'fat' | 'satFat' | 'monoFat' | 'polyFat' | 'transFat'
@@ -10,10 +11,15 @@ export type NutrientKey =
   | 'folate' | 'vitC' | 'vitD' | 'vitE'
   | 'la' | 'ala' | 'epa' | 'dpa' | 'dha' | 'lcOmega3' | 'cholesterol' | 'caffeine';
 
+export type FoodSource = 'afcd' | 'custom' | 'off';
+
 export interface Food {
   id: string;
   name: string;
   derivation: string;
+  /** Where the values come from: the AFCD, a food you entered, or Open Food Facts. */
+  source: FoodSource;
+  brand?: string;
   /** Per 100 g. null = no value in the AFCD or the gap-fill source. */
   n: Record<NutrientKey, number | null>;
   /** Nutrients whose value is a CoFID estimate (AFCD had none), with the CoFID food used. */
@@ -51,20 +57,40 @@ export const FOODS: Food[] = data.foods.map((row) => {
       est[k] = fill.name;
     }
   });
-  return { id: row[0] as string, name: row[1] as string, derivation: row[2] as string, n, est };
+  return { id: row[0] as string, name: row[1] as string, derivation: row[2] as string, source: 'afcd' as const, n, est };
 });
 
 const byId = new Map(FOODS.map((f) => [f.id, f]));
 
-export function getFood(id: string): Food | undefined {
-  return byId.get(id);
+/** Branded and hand-entered foods, kept in the app state and registered here so lookups find them. */
+let custom: Food[] = [];
+let customById = new Map<string, Food>();
+let lastList: readonly CustomFood[] | null = null;
+
+export function customToFood(c: CustomFood): Food {
+  const n = {} as Record<NutrientKey, number | null>;
+  data.nutrients.forEach((k) => (n[k] = c.n[k] ?? null));
+  // Labels list EPA/DHA separately at most; derive the long-chain total when it's absent.
+  if (n.lcOmega3 == null && (n.epa != null || n.dpa != null || n.dha != null)) {
+    n.lcOmega3 = (n.epa ?? 0) + (n.dpa ?? 0) + (n.dha ?? 0);
+  }
+  const from = c.source === 'off' ? 'Open Food Facts' : 'Nutrition label';
+  return { id: c.id, name: c.brand ? `${c.name} (${c.brand})` : c.name, brand: c.brand, derivation: from, source: c.source, n, est: {} };
 }
 
-/** Every word of the query must appear in the food name (any order). */
-export function searchFoods(query: string, limit = 40): Food[] {
-  const words = query.toLowerCase().split(/[\s,]+/).filter(Boolean);
-  if (!words.length) return [];
-  const hits = FOODS.filter((f) => {
+export function registerCustomFoods(list: readonly CustomFood[]) {
+  if (list === lastList) return;
+  lastList = list;
+  custom = list.map(customToFood);
+  customById = new Map(custom.map((f) => [f.id, f]));
+}
+
+export function getFood(id: string): Food | undefined {
+  return customById.get(id) ?? byId.get(id);
+}
+
+function rank(list: Food[], words: string[]): Food[] {
+  const hits = list.filter((f) => {
     const name = f.name.toLowerCase();
     return words.every((w) => name.includes(w));
   });
@@ -74,5 +100,12 @@ export function searchFoods(query: string, limit = 40): Food[] {
     const bs = b.name.toLowerCase().startsWith(words[0]) ? 0 : 1;
     return as - bs || a.name.length - b.name.length;
   });
-  return hits.slice(0, limit);
+  return hits;
+}
+
+/** Every word of the query must appear in the food name (any order). Your own foods come first. */
+export function searchFoods(query: string, limit = 40): Food[] {
+  const words = query.toLowerCase().split(/[\s,]+/).filter(Boolean);
+  if (!words.length) return [];
+  return [...rank(custom, words), ...rank(FOODS, words)].slice(0, limit);
 }

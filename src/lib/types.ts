@@ -1,6 +1,8 @@
+import type { NutrientKey } from './afcd';
+
 export interface Ingredient {
   id: string;
-  /** AFCD Public Food Key, e.g. F006143 */
+  /** AFCD Public Food Key (e.g. F006143), or the id of one of your own foods. */
   foodId: string;
   /** Grams for the whole recipe (all servings). */
   grams: number;
@@ -27,3 +29,18 @@ export const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Sa
 
 /** One list of entries per day, Monday first. */
 export type Plan = PlanEntry[][];
+
+/** A branded or hand-entered food. Values are per 100 g; a nutrient that's absent isn't on the label. */
+export interface CustomFood {
+  id: string;
+  name: string;
+  brand?: string;
+  /** custom: typed in or read from a label photo. off: imported from Open Food Facts. */
+  source: 'custom' | 'off';
+  barcode?: string;
+  /** Grams in one serve, from the label. */
+  servingG?: number;
+  n: Partial<Record<NutrientKey, number>>;
+  notes?: string;
+  addedAt: string;
+}
