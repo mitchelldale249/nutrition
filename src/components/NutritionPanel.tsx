@@ -21,7 +21,12 @@ interface Props {
   contributions?: Contribution[];
   /** 'day' compares with daily goals and shows status; 'portion' shows share of the daily goal only. */
   mode: Mode;
+  /** Nutrients to leave out of the tables. */
+  hidden?: ReadonlySet<NutrientKey>;
 }
+
+/** Goal values with at most one decimal, and none when whole (averages can be fractional). */
+const fmtGoal = (v: number) => fmt(v, Math.abs(v - Math.round(v)) < 0.05 ? 0 : 1);
 
 const MACRO_GROUPS: Group[] = ['vitamins', 'minerals', 'fats', 'carbs', 'other'];
 
@@ -104,7 +109,7 @@ function MacroTile({ title, value, unit, decimals = 0, target, status, sub, segm
   );
 }
 
-export function NutritionPanel({ totals, goals, contributions, mode }: Props) {
+export function NutritionPanel({ totals, goals, contributions, mode, hidden }: Props) {
   const m = macros(totals);
   const day = mode === 'day';
   const kcalScale = 1 / 4.184;
@@ -142,7 +147,7 @@ export function NutritionPanel({ totals, goals, contributions, mode }: Props) {
         value={m.fatPct}
         decimals={1}
         unit="% of energy"
-        target={`Target ${goals.fatPctMin}–${goals.fatPctMax}% · ${fmt(m.fat)} g`}
+        target={`Target ${fmtGoal(goals.fatPctMin)}–${fmtGoal(goals.fatPctMax)}% · ${fmt(m.fat)} g`}
         sub={`Saturated ${fmt(m.satFatPct)}% of energy`}
         status={day ? rangeStatus(m.fatPct, goals.fatPctMin, goals.fatPctMax) : undefined}
         segments={[{ key: 'fat', label: 'Fat', color: 'var(--accent)', value: m.fatPct }]}
@@ -155,11 +160,11 @@ export function NutritionPanel({ totals, goals, contributions, mode }: Props) {
         value={m.fibre}
         unit="g"
         decimals={1}
-        target={`${fmt(m.fibrePer1000, 1)} g per 1,000 kcal · target ≥ ${goals.fibrePer1000Kcal}`}
+        target={`${fmt(m.fibrePer1000, 1)} g per 1,000 kcal · target ≥ ${fmtGoal(goals.fibrePer1000Kcal)}`}
         status={day ? microStatus(m.fibrePer1000, { kind: 'min', target: goals.fibrePer1000Kcal }) : undefined}
         segments={segmentsFor('fibre', totals, barContribs)}
         domain={Math.max(fibreMin, m.fibre) * 1.25}
-        ticks={[{ at: fibreMin, kind: 'target', title: `${goals.fibrePer1000Kcal} g per 1,000 kcal` }]}
+        ticks={[{ at: fibreMin, kind: 'target', title: `${fmtGoal(goals.fibrePer1000Kcal)} g per 1,000 kcal` }]}
         breakdown={<Breakdown nutrient="fibre" contributions={contributions} unit="g" decimals={1} />}
       />
       <MacroTile
@@ -179,7 +184,9 @@ export function NutritionPanel({ totals, goals, contributions, mode }: Props) {
     <div className="panel">
       {tiles}
       <div className="groups">
-        {MACRO_GROUPS.map((g) => (
+        {MACRO_GROUPS.map((g) => ({ g, defs: NUTRIENT_DEFS.filter((n) => n.group === g && !hidden?.has(n.key)) }))
+          .filter(({ defs }) => defs.length > 0)
+          .map(({ g, defs }) => (
           <section key={g} className="group">
             <h3>{GROUP_LABELS[g]}</h3>
             <div className={`rows ${day ? 'rows-day' : 'rows-portion'}`} role="table" aria-label={GROUP_LABELS[g]}>
@@ -190,7 +197,7 @@ export function NutritionPanel({ totals, goals, contributions, mode }: Props) {
                 <span role="columnheader" className="num">{day ? 'Target' : '% of day'}</span>
                 {day && <span role="columnheader">Status</span>}
               </div>
-              {NUTRIENT_DEFS.filter((n) => n.group === g).map((n) => (
+              {defs.map((n) => (
                 <NutrientRow key={n.key} k={n.key} totals={totals} goals={goals} contributions={contributions} day={day} />
               ))}
             </div>

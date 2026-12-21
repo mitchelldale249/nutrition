@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { dayTotals, macros } from '../lib/calc';
+import { dayMacros } from '../lib/macroGoals';
 import { fmt } from '../lib/nutrients';
 import { mealColorVar, rangeStatus, STATUS_META } from '../lib/status';
 import { setState, uid, useAppState } from '../lib/store';
@@ -25,7 +26,8 @@ export function Planner() {
       <div className="week">
         {DAYS.map((name, d) => {
           const t = macros(dayTotals(plan, meals, d));
-          const energy = STATUS_META[rangeStatus(t.kcal, goals.energyKcal * 0.95, goals.energyKcal * 1.05)];
+          const kcalGoal = dayMacros(goals, d).energyKcal;
+          const energy = STATUS_META[rangeStatus(t.kcal, kcalGoal * 0.95, kcalGoal * 1.05)];
           return (
             <section key={name} className="day card" aria-label={name}>
               <h2>{name}</h2>
@@ -76,7 +78,7 @@ export function Planner() {
                 <div>
                   <dt>Energy</dt>
                   <dd className="num">
-                    {fmt(t.kcal)} kcal <span className={`status status-${energy.tone}`} title={energy.label}><span aria-hidden>{energy.icon}</span><span className="sr-only">{energy.label}</span></span>
+                    {fmt(t.kcal)} kcal <span className={`status status-${energy.tone}`} title={`${energy.label} (goal ${fmt(kcalGoal)} kcal)`}><span aria-hidden>{energy.icon}</span><span className="sr-only">{energy.label}</span></span>
                   </dd>
                 </div>
                 <div><dt>Protein</dt><dd className="num">{fmt(t.protein)} g</dd></div>

@@ -11,13 +11,27 @@ export interface MicroGoal {
   note?: string;
 }
 
-export interface Goals {
-  energyKcal: number;
-  proteinG: number;
-  fatPctMin: number;
-  fatPctMax: number;
-  fibrePer1000Kcal: number;
+export const MACRO_KEYS = ['energyKcal', 'proteinG', 'fatPctMin', 'fatPctMax', 'fibrePer1000Kcal'] as const;
+export type MacroKey = (typeof MACRO_KEYS)[number];
+export type MacroGoals = Record<MacroKey, number>;
+
+/**
+ * 'derive': set the default and per-day goals, and the weekly average follows.
+ * 'solve': set the weekly average, lock some values, and the unlocked ones are calculated.
+ */
+export type MacroMode = 'derive' | 'solve';
+
+export interface Goals extends MacroGoals {
+  /** Per-weekday overrides of the default macro goals above, Monday first. */
+  dayMacros: Partial<MacroGoals>[];
+  macroMode: MacroMode;
+  /** The wanted weekly averages, used in 'solve' mode. */
+  avgTargets: MacroGoals;
+  /** Values that stay fixed in 'solve' mode: the default's and each day's. */
+  locks: { default: MacroKey[]; days: MacroKey[][] };
   micros: Partial<Record<NutrientKey, MicroGoal>>;
+  /** Micronutrients left off the dashboard. */
+  hiddenMicros: NutrientKey[];
 }
 
 /**
@@ -31,6 +45,11 @@ export const DEFAULT_GOALS: Goals = {
   fatPctMin: 35,
   fatPctMax: 40,
   fibrePer1000Kcal: 14,
+  dayMacros: [{}, {}, {}, {}, {}, {}, {}],
+  macroMode: 'derive',
+  avgTargets: { energyKcal: 2550, proteinG: 180, fatPctMin: 35, fatPctMax: 40, fibrePer1000Kcal: 14 },
+  locks: { default: [], days: [[], [], [], [], [], [], []] },
+  hiddenMicros: [],
   micros: {
     calcium: { kind: 'min', target: 1000, ul: 2500 },
     iron: { kind: 'min', target: 8, ul: 45 },

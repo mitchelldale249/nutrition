@@ -4,13 +4,14 @@ import { MealLegend } from '../components/MealLegend';
 import { NutritionPanel, type Contribution } from '../components/NutritionPanel';
 import type { NutrientKey } from '../lib/afcd';
 import { dayContributions, dayTotals, weekAverage, type Totals } from '../lib/calc';
+import { goalsForDay } from '../lib/macroGoals';
 import { DEF_BY_KEY } from '../lib/nutrients';
 import { mealColorVar, microStatus } from '../lib/status';
 import { useAppState } from '../lib/store';
 import { DAYS } from '../lib/types';
 
 export function Dashboard() {
-  const { meals, plan, goals } = useAppState();
+  const { meals, plan, goals: allGoals } = useAppState();
   const [view, setView] = useState<number>(-1); // -1 = weekly average
 
   let totals: Totals;
@@ -26,12 +27,16 @@ export function Dashboard() {
     .map((m, i) => ({ mealId: m.id, name: m.name, color: mealColorVar(i), totals: byMeal.get(m.id)! }))
     .filter((c) => c.totals);
 
+  const goals = goalsForDay(allGoals, view);
+  const hidden = new Set(goals.hiddenMicros);
+  const shownMicros = (Object.keys(goals.micros) as NutrientKey[]).filter((k) => !hidden.has(k));
+
   const plannedDays = plan.filter((d) => d.length > 0).length;
-  const low = (Object.keys(goals.micros) as NutrientKey[]).filter((k) => {
+  const low = shownMicros.filter((k) => {
     const s = microStatus(totals.values[k], goals.micros[k]);
     return s === 'low' || s === 'close';
   });
-  const over = (Object.keys(goals.micros) as NutrientKey[]).filter((k) => microStatus(totals.values[k], goals.micros[k]) === 'over');
+  const over = shownMicros.filter((k) => microStatus(totals.values[k], goals.micros[k]) === 'over');
 
   return (
     <div className="page">
@@ -74,7 +79,7 @@ export function Dashboard() {
             {low.length === 0 && over.length === 0 && <p className="callout">Every micronutrient target is met.</p>}
           </div>
           <MealLegend items={contributions} />
-          <NutritionPanel totals={totals} goals={goals} contributions={contributions} mode="day" />
+          <NutritionPanel totals={totals} goals={goals} contributions={contributions} mode="day" hidden={hidden} />
           <p className="muted small footnote">
             Hover or tab to a row to see which meals it comes from. Ticks mark the target; a dashed tick is the higher
             “aim for” level and a red tick the upper limit. * means some foods have no AFCD value for that nutrient, so
