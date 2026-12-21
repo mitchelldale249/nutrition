@@ -1,5 +1,6 @@
 import { HashRouter, NavLink, Route, Routes } from 'react-router-dom';
 import { Dashboard } from './pages/Dashboard';
+import { Foods } from './pages/Foods';
 import { MealEditor } from './pages/MealEditor';
 import { Meals } from './pages/Meals';
 import { Planner } from './pages/Planner';
@@ -13,6 +14,7 @@ export function App() {
           <span className="brand">Nutrition</span>
           <NavLink to="/" end>Dashboard</NavLink>
           <NavLink to="/meals">Meals</NavLink>
+          <NavLink to="/foods">My foods</NavLink>
           <NavLink to="/planner">Planner</NavLink>
           <NavLink to="/goals">Goals</NavLink>
         </nav>
@@ -21,6 +23,7 @@ export function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/meals" element={<Meals />} />
             <Route path="/meals/:id" element={<MealEditor />} />
+            <Route path="/foods" element={<Foods />} />
             <Route path="/planner" element={<Planner />} />
             <Route path="/goals" element={<Settings />} />
           </Routes>
@@ -40,6 +43,9 @@ export function App() {
           <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noreferrer">
             Open Government Licence v3.0
           </a>
+          . Branded products from{' '}
+          <a href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>, under the{' '}
+          <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">Open Database Licence</a>
           . Targets: NHMRC Nutrient
           Reference Values.
         </footer>

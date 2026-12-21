@@ -82,7 +82,7 @@ export function Dashboard() {
           <NutritionPanel totals={totals} goals={goals} contributions={contributions} mode="day" hidden={hidden} />
           <p className="muted small footnote">
             Hover or tab to a row to see which meals it comes from. Ticks mark the target; a dashed tick is the higher
-            “aim for” level and a red tick the upper limit. * means some foods have no AFCD value for that nutrient, so
+            “aim for” level and a red tick the upper limit. * means some foods have no value for that nutrient (often branded foods, whose labels list few micronutrients), so
             the true amount may be higher. † means some values are UK CoFID estimates where the AFCD has none. Supplements are not counted.
           </p>
         </>

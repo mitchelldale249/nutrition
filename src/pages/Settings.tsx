@@ -7,6 +7,7 @@ import { DEF_BY_KEY, NUTRIENT_DEFS, type Group } from '../lib/nutrients';
 const ORDER: Group[] = ['vitamins', 'minerals', 'fats', 'carbs', 'other'];
 const GOAL_ROWS = [...NUTRIENT_DEFS].filter((n) => n.key !== 'fibre').sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group));
 import { replaceState, resetState, setState, useAppState } from '../lib/store';
+import { getApiKey, setApiKey } from '../lib/labelReader';
 
 function Num({ value, onChange, label, step = 'any' }: { value: number | undefined; onChange: (v: number | undefined) => void; label: string; step?: string }) {
   return (
@@ -27,6 +28,8 @@ export function Settings() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
+  const [apiKey, setKey] = useState(getApiKey);
+  const [keyMsg, setKeyMsg] = useState('');
 
   const setGoals = (update: (g: Goals) => Goals) => setState((s) => ({ ...s, goals: update(s.goals) }));
   const setMicro = (k: NutrientKey, patch: Partial<MicroGoal> | null) =>
@@ -110,9 +113,39 @@ export function Settings() {
       </section>
 
       <section className="card">
+        <h2>Reading label photos</h2>
+        <p className="muted small">
+          Without a key, photos of nutrition panels are read on this device with free text recognition, which can misread curved or
+          shiny packets. With an <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noreferrer">Anthropic API key</a>,
+          Claude reads them instead. That’s far more accurate and costs about a cent a photo. The key stays in this browser only: it isn’t
+          in backups and is sent nowhere but Anthropic’s API.
+        </p>
+        <div className="actions">
+          <input
+            type="password"
+            autoComplete="off"
+            value={apiKey}
+            placeholder="sk-ant-…"
+            aria-label="Anthropic API key"
+            onChange={(e) => setKey(e.target.value)}
+            style={{ minWidth: '16rem' }}
+          />
+          <button className="btn" onClick={() => { setApiKey(apiKey); setKeyMsg(apiKey.trim() ? 'Key saved. Label photos will be read by Claude.' : 'Key removed.'); }}>
+            Save key
+          </button>
+          {getApiKey() && (
+            <button className="btn-ghost" onClick={() => { setApiKey(''); setKey(''); setKeyMsg('Key removed. Label photos will be read on this device.'); }}>
+              Remove key
+            </button>
+          )}
+        </div>
+        {keyMsg && <p role="status">{keyMsg}</p>}
+      </section>
+
+      <section className="card">
         <h2>Your data</h2>
         <p className="muted small">
-          Meals, the plan and goals are saved in this browser. Export a backup to move them to another device.
+          Meals, your foods, the plan and goals are saved in this browser. Export a backup to move them to another device.
         </p>
         <div className="actions">
           <button className="btn" onClick={exportData}>Export backup</button>
@@ -136,7 +169,7 @@ export function Settings() {
           {confirmReset ? (
             <>
               <button className="btn-danger" onClick={() => { resetState(); setConfirmReset(false); setMsg('Everything was reset to the starting meals and plan.'); }}>
-                Reset meals, plan and goals
+                Reset meals, foods, plan and goals
               </button>
               <button className="btn-ghost" onClick={() => setConfirmReset(false)}>Cancel</button>
             </>

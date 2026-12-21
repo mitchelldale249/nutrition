@@ -1,15 +1,25 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { searchFoods, type Food } from '../lib/afcd';
+import { getFood, searchFoods, type Food } from '../lib/afcd';
 import { fmt } from '../lib/nutrients';
+import { offToCustom } from '../lib/off';
+import { saveCustomFood, useAppState } from '../lib/store';
+import type { CustomFood } from '../lib/types';
+import { CustomFoodForm, blankFood } from './CustomFoodForm';
+import { OffSearch } from './OffSearch';
 
-/** Search box over every AFCD food. Calls onPick with the chosen food. */
-export function FoodPicker({ onPick, onCancel, autoFocus = true, placeholder = 'Search the AFCD, e.g. "oats rolled"' }: {
+/**
+ * Search box over your own foods and every AFCD food. From here you can also find a branded product
+ * on Open Food Facts or enter a label, which saves it to My foods. Calls onPick with the chosen food.
+ */
+export function FoodPicker({ onPick, onCancel, autoFocus = true, placeholder = 'Search your foods and the AFCD, e.g. "oats rolled"' }: {
   onPick: (food: Food) => void;
   onCancel?: () => void;
   autoFocus?: boolean;
   placeholder?: string;
 }) {
+  const { customFoods } = useAppState();
   const [q, setQ] = useState('');
+  const [mode, setMode] = useState<'search' | 'off' | { draft: CustomFood }>('search');
   const [active, setActive] = useState(0);
   const ref = useRef<HTMLInputElement>(null);
   const listId = useId();
@@ -24,6 +34,36 @@ export function FoodPicker({ onPick, onCancel, autoFocus = true, placeholder = '
     onPick(f);
     setQ('');
   };
+
+  if (mode === 'off') {
+    return (
+      <div className="card">
+        <OffSearch
+          initialQuery={q}
+          onPick={(p) => {
+            const draft = offToCustom(p);
+            setMode({ draft: customFoods.find((f) => f.id === draft.id) ?? draft });
+          }}
+          onCancel={() => setMode('search')}
+        />
+      </div>
+    );
+  }
+  if (mode !== 'search') {
+    return (
+      <CustomFoodForm
+        initial={mode.draft}
+        saveLabel="Save and add"
+        onSave={(c) => {
+          saveCustomFood(c);
+          const food = getFood(c.id);
+          if (food) pick(food);
+          setMode('search');
+        }}
+        onCancel={() => setMode('search')}
+      />
+    );
+  }
 
   return (
     <div className="picker">
@@ -47,7 +87,7 @@ export function FoodPicker({ onPick, onCancel, autoFocus = true, placeholder = '
       {onCancel && <button type="button" className="btn-ghost" onClick={onCancel}>Cancel</button>}
       {q && (
         <ul className="picker-list" id={listId} role="listbox">
-          {results.length === 0 && <li className="muted picker-empty">No AFCD foods match “{q}”.</li>}
+          {results.length === 0 && <li className="muted picker-empty">Nothing in your foods or the AFCD matches “{q}”.</li>}
           {results.map((f, i) => (
             <li
               key={f.id}
@@ -57,12 +97,25 @@ export function FoodPicker({ onPick, onCancel, autoFocus = true, placeholder = '
               onMouseEnter={() => setActive(i)}
               onMouseDown={(e) => { e.preventDefault(); pick(f); }}
             >
-              <span>{f.name}</span>
+              <span>{f.name}{f.source !== 'afcd' && <span className="badge">My food</span>}</span>
               <span className="muted small num">
                 {fmt((f.n.energy ?? 0) / 4.184)} kcal · P {fmt(f.n.protein ?? 0, 1)} · F {fmt(f.n.fat ?? 0, 1)} · C {fmt(f.n.carbs ?? 0, 1)} /100 g
               </span>
             </li>
           ))}
+          <li className="picker-more" role="presentation">
+            <button type="button" className="link-btn" onMouseDown={(e) => e.preventDefault()} onClick={() => setMode('off')}>
+              Search Open Food Facts for “{q}”
+            </button>
+            <button
+              type="button"
+              className="link-btn"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => setMode({ draft: { ...blankFood(), name: q } })}
+            >
+              Enter a label
+            </button>
+          </li>
         </ul>
       )}
     </div>

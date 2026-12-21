@@ -113,7 +113,7 @@ export function MealEditor() {
         <h2>Ingredients</h2>
         <div className={`ing-table ${meal.servings > 1 ? '' : 'single'}`} role="table" aria-label="Ingredients">
           <div className="ing-row ing-head" role="row">
-            <span role="columnheader">Food (AFCD)</span>
+            <span role="columnheader">Food</span>
             <span role="columnheader" className="num">{meal.servings > 1 ? 'Whole recipe' : 'Amount'}</span>
             {meal.servings > 1 && <span role="columnheader" className="num hide-sm">Per serving</span>}
             <span role="columnheader" className="num hide-sm">kcal / serve</span>
