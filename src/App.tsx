@@ -1,0 +1,40 @@
+import { HashRouter, NavLink, Route, Routes } from 'react-router-dom';
+import { Dashboard } from './pages/Dashboard';
+import { MealEditor } from './pages/MealEditor';
+import { Meals } from './pages/Meals';
+import { Planner } from './pages/Planner';
+import { Settings } from './pages/Settings';
+
+export function App() {
+  return (
+    <HashRouter>
+      <div className="shell viz-root">
+        <nav className="nav" aria-label="Main">
+          <span className="brand">Nutrition</span>
+          <NavLink to="/" end>Dashboard</NavLink>
+          <NavLink to="/meals">Meals</NavLink>
+          <NavLink to="/planner">Planner</NavLink>
+          <NavLink to="/goals">Goals</NavLink>
+        </nav>
+        <main>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/meals" element={<Meals />} />
+            <Route path="/meals/:id" element={<MealEditor />} />
+            <Route path="/planner" element={<Planner />} />
+            <Route path="/goals" element={<Settings />} />
+          </Routes>
+        </main>
+        <footer className="footer muted small">
+          Nutrient data:{' '}
+          <a href="https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd" target="_blank" rel="noreferrer">
+            Australian Food Composition Database – Release 3
+          </a>
+          , Food Standards Australia New Zealand, licensed under{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Targets: NHMRC Nutrient
+          Reference Values.
+        </footer>
+      </div>
+    </HashRouter>
+  );
+}
